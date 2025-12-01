@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
 import 'constants.dart';
 import 'providers/app_state.dart';
 import 'screens/calendar_screen.dart';
@@ -9,6 +8,7 @@ import 'screens/settings_screen.dart';
 import 'screens/social_screen.dart';
 import 'screens/stats_screen.dart';
 import 'services/api_client.dart';
+import 'screens/login_screen.dart';
 
 /// 앱 진입점.
 void main() {
@@ -44,7 +44,12 @@ class RoutineAiApp extends StatelessWidget {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
         ),
-        home: const RootScaffold(),
+        initialRoute: '/login',
+
+        routes: {
+          '/login': (context) => const LoginScreen(),
+          '/home': (context) => const RootScaffold(),
+        },
       ),
     );
   }
